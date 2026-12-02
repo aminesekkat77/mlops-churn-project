@@ -1,0 +1,4 @@
+[core]
+    remote = local_remote
+['remote "local_remote"']
+    url = C:\Users\HP\AppData\Local\Temp\tp1-sekkat-mlops-20261202\stockage-dvc
