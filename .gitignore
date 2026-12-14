@@ -2,3 +2,6 @@
 mlruns/
 confusion_matrix.png
 __pycache__/
+.pytest_cache/
+drift_report.html
+data/raw/churn_production_drifted.csv
