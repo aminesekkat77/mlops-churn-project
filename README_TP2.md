@@ -57,7 +57,7 @@ Le stockage `mlruns/` en mode fichier contient des chemins d’artefacts propres
 
 ### 2. Interpréter la dérive
 
-Le rapport compare les quatre variables d’entrée des 1 500 clients de référence aux 600 clients simulés. Le générateur augmente les factures de 35 % avant plafonnement et favorise les contrats mensuels. Evidently 0.4.39 applique une distance de Wasserstein normalisée aux variables numériques et une distance de Jensen–Shannon au contrat sur cette taille de référence.
+Le rapport compare les quatre variables d’entrée des 1 500 clients de référence aux 600 clients simulés. Le générateur augmente les factures de 35 % avant plafonnement et favorise les contrats mensuels. Evidently 0.4.39 choisit ses tests selon le type de variable et la taille de la référence. Au-delà de 1 000 observations de référence, il applique ici la distance de Wasserstein normalisée aux variables numériques et celle de Jensen–Shannon au contrat. Le sujet cite aussi Kolmogorov–Smirnov et le khi-deux, employés selon le type de variable sur des références plus petites.
 
 | Variable | Test | Score | Seuil | Dérive |
 |---|---|---:|---:|---|
@@ -78,9 +78,10 @@ Un workflow planifié lirait la sortie booléenne de `monitor.py`. Une dérive d
 |---|---|---|
 | Swagger, cas valide | HTTP 200, prédiction `1`, risque `Eleve` | [Réponse Swagger](docs/captures/swagger-200.png) |
 | Swagger, facture négative | HTTP 422 sur `facture_mensuelle` | [Erreur de validation](docs/captures/swagger-422.png) |
+| API dans Docker | `/health` indique `model_loaded: true`, prédiction `0`, risque `Faible` | Requêtes de validation sur le port 8080 |
 | Dérive globale | `True`, 2 variables sur 4 | [Résumé Evidently](docs/captures/derive-resume.png) |
 | Dérive par variable | Facture et contrat au-dessus du seuil | [Tableau Evidently](docs/captures/derive-variables.png) |
 | Pytest sur Windows | `3 passed` | `python -m pytest -v` |
-| GitHub Actions | Workflow `MLOps CI Pipeline` | [Onglet Actions](https://github.com/aminesekkat77/mlops-churn-project/actions) |
+| GitHub Actions | Installation, tests et build réussis | [Exécution du workflow](https://github.com/aminesekkat77/mlops-churn-project/actions/runs/49249232026) · [Détail du job](https://github.com/aminesekkat77/mlops-churn-project/actions/runs/49249232026/job/151514802843) · [Extrait du journal](docs/validation-ci.txt) |
 
-Le workflow effectue l’installation, les tests et le build sur Ubuntu 24.04 avec Python 3.9. Le rapport de dérive porte sur des données de production simulées. Le périmètre du TP2 s’arrête à la validation de la construction de l’image.
+Le workflow effectue l’installation, les tests et le build sur Ubuntu 24.04 avec Python 3.9. Docker Desktop affichait `1.58GB` pour `churn-api:v1` via `docker image ls`. Le rapport de dérive porte sur des données de production simulées. Le périmètre du TP2 s’arrête à la validation de la construction de l’image.
