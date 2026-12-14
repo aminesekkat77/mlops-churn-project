@@ -82,6 +82,10 @@ Un workflow planifié lirait la sortie booléenne de `monitor.py`. Une dérive d
 | Dérive globale | `True`, 2 variables sur 4 | [Résumé Evidently](docs/captures/derive-resume.png) |
 | Dérive par variable | Facture et contrat au-dessus du seuil | [Tableau Evidently](docs/captures/derive-variables.png) |
 | Pytest sur Windows | `3 passed` | `python -m pytest -v` |
-| GitHub Actions | Installation, tests et build réussis | [Exécution du workflow](https://github.com/aminesekkat77/mlops-churn-project/actions/runs/49249232026) · [Détail du job](https://github.com/aminesekkat77/mlops-churn-project/actions/runs/49249232026/job/151514802843) · [Extrait du journal](docs/validation-ci.txt) |
+| GitHub Actions | Installation, tests et build réussis | [Exécution du workflow](https://github.com/aminesekkat77/mlops-churn-project/actions/runs/49250644305) · [Détail du job](https://github.com/aminesekkat77/mlops-churn-project/actions/runs/49250644305/job/151519541262) · [Extrait du journal du premier lancement](docs/validation-ci.txt) |
 
 Le workflow effectue l’installation, les tests et le build sur Ubuntu 24.04 avec Python 3.9. Docker Desktop affichait `1.58GB` pour `churn-api:v1` via `docker image ls`. Le rapport de dérive porte sur des données de production simulées. Le périmètre du TP2 s’arrête à la validation de la construction de l’image.
+
+![Les deux premiers lancements de GitHub Actions ont réussi sur main.](docs/captures/actions-vert.jpg)
+
+![Détail du job test-and-build avec l’installation, les tests et la construction de l’image réussis.](docs/captures/actions-job.jpg)
